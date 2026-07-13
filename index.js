@@ -1,5 +1,7 @@
-const API_KEY = "64730413"
-const API_URL = "https://www.omdbapi.com/"
+const TMDB_TOKEN = "eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIzYmUxZjZlYWMzYTU0NjYwM2FmODkyZGE0ODhiY2FhMSIsIm5iZiI6MTc4Mzk2NjAwNS42NzcsInN1YiI6IjZhNTUyOTM1NGY4NGE3OGQyNDk2NzM5YiIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.oY-JjvlznGoVxaV-Eg_sd4sNAm9mWL__4IM5nk0EJVI"
+
+const TMDB_API_URL = "https://api.themoviedb.org/3"
+const TMDB_IMAGE_URL = "https://image.tmdb.org/t/p/w500"
 
 const defaultMovieTitles = [
     "Dune",
