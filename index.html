@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineVault</title>
+
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="logo" href="#">
+            <span class="logo-mark">C</span>
+            <span>CineVault</span>
+        </a>
+
+        <nav class="desktop-nav">
+            <a href="#discover">Discover</a>
+            <a href="#watchlist">Watchlist</a>
+            <a href="#favorites">Favorites</a>
+        </nav>
+
+        <button class="profile-button" type="button">
+            NK
+        </button>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-glow hero-glow-one"></div>
+            <div class="hero-glow hero-glow-two"></div>
+
+            <div class="hero-content">
+                <p class="eyebrow">YOUR PERSONAL CINEMA</p>
+
+                <h1>
+                    Discover, rate and remember
+                    <span>great movies.</span>
+                </h1>
+
+                <p class="hero-copy">
+                    Search real movies, rate what you have seen and
+                    build a personal collection that stays saved
+                    inside your browser.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="primary-button" href="#discover">
+                        Browse movies
+                    </a>
+
+                    <a class="secondary-button" href="#watchlist">
+                        View watchlist
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <strong id="movie-total">0</strong>
+                        <span>Displayed</span>
+                    </div>
+
+                    <div>
+                        <strong id="rated-total">0</strong>
+                        <span>Rated</span>
+                    </div>
+
+                    <div>
+                        <strong id="watchlist-total">0</strong>
+                        <span>Watchlist</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="featured-panel">
+                <p class="featured-label">FEATURED FILM</p>
+
+                <div class="featured-poster">
+                    <img id="featured-image" src="" alt="Featured movie poster">
+
+                    <div class="featured-overlay"></div>
+
+                    <span id="featured-caption">
+                        LOADING
+                    </span>
+                </div>
+
+                <div class="featured-details">
+                    <div>
+                        <h2 id="featured-title">
+                            Loading movies...
+                        </h2>
+
+                        <p id="featured-meta">
+                            Please wait
+                        </p>
+                    </div>
+
+                    <span class="featured-score" id="featured-score">
+                        —
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="discover">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">DISCOVER</p>
+                    <h2>Modern favorites</h2>
+                </div>
+
+                <div class="search-controls">
+                    <div class="type-toggle" id="type-toggle">
+                        <button class="type-button" type="button" data-type="movie">
+                            Movies
+                        </button>
+
+                        <button class="type-button" type="button" data-type="series">
+                            TV Shows
+                        </button>
+
+                        <button class="type-button active" type="button" data-type="both">
+                            Both
+                        </button>
+                    </div>
+
+                    <div class="search-area">
+                        <input id="search-input" type="search" placeholder="Search for a movie or TV show..."
+                            autocomplete="off">
+
+                        <button id="search-button" type="button">
+                            Search
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-row" id="filter-row">
+                <button class="filter-button active" data-genre="All">
+                    All
+                </button>
+
+                <button class="filter-button" data-genre="Drama">
+                    Drama
+                </button>
+
+                <button class="filter-button" data-genre="Sci-Fi">
+                    Science Fiction
+                </button>
+
+                <button class="filter-button" data-genre="Action">
+                    Action
+                </button>
+
+                <button class="filter-button" data-genre="Comedy">
+                    Comedy
+                </button>
+
+                <button class="filter-button" data-genre="Horror">
+                    Horror
+                </button>
+
+                <button class="filter-button" data-genre="Animation">
+                    Animation
+                </button>
+            </div>
+
+            <p id="status-message"></p>
+
+            <div class="movie-grid" id="movie-grid"></div>
+        </section>
+
+        <section class="content-section collection-section" id="watchlist">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR COLLECTION</p>
+                    <h2>Watchlist</h2>
+                </div>
+
+                <span class="collection-count" id="watchlist-count">
+                    0 movies
+                </span>
+            </div>
+
+            <div class="movie-grid" id="watchlist-grid"></div>
+        </section>
+
+        <section class="content-section collection-section" id="favorites">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TOP PICKS</p>
+                    <h2>Favorites</h2>
+                </div>
+
+                <span class="collection-count" id="favorites-count">
+                    0 movies
+                </span>
+            </div>
+
+            <div class="movie-grid" id="favorites-grid"></div>
+        </section>
+    </main>
+
+    <div class="modal hidden" id="movie-modal">
+        <div class="modal-backdrop" data-close-modal></div>
+
+        <article class="modal-card">
+            <button class="modal-close" type="button" data-close-modal aria-label="Close movie details">
+                ×
+            </button>
+
+            <div class="modal-poster" id="modal-poster"></div>
+
+            <div class="modal-content">
+                <p class="eyebrow" id="modal-year"></p>
+
+                <h2 id="modal-title"></h2>
+
+                <div class="modal-meta">
+                    <span id="modal-genre"></span>
+                    <span id="modal-runtime"></span>
+                    <span id="modal-score"></span>
+                </div>
+
+                <p class="modal-description" id="modal-description"></p>
+
+                <p class="modal-extra" id="modal-extra"></p>
+
+                <div class="modal-rating">
+                    <span>Your rating</span>
+                    <div id="modal-stars"></div>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <footer>
+        <strong>CineVault</strong>
+        <p>
+            Movie information supplied by OMDb.
+            Personal ratings are stored in your browser.
+        </p>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
