@@ -1000,3 +1000,26 @@ footer strong {
         flex: 1;
     }
 }
+
+.poster {
+    width: 100%;
+    padding: 0;
+    border: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.card-title-button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.card-title-button:hover h3 {
+    color: var(--purple);
+}
